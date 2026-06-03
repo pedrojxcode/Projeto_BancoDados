@@ -17,51 +17,60 @@ build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.TargetFrameworkIdentifier = .NETCoreApp
 build_property.TargetFrameworkVersion = v10.0
+build_property.EntryPointFilePath = 
 build_property.RootNamespace = Projeto_BancoDados
 build_property.RootNamespace = Projeto_BancoDados
-build_property.ProjectDir = C:\Users\MarinaBarbieriDosSan.AzureAD\Downloads\Projeto_BancoDados\
+build_property.ProjectDir = C:\Users\Pedro Julio\Desktop\MARINA SÓ ME DA TRBBALHO\banco\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
-build_property.RazorLangVersion = 9.0
+build_property.RazorLangVersion = 10.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = C:\Users\MarinaBarbieriDosSan.AzureAD\Downloads\Projeto_BancoDados
+build_property.MSBuildProjectDirectory = C:\Users\Pedro Julio\Desktop\MARINA SÓ ME DA TRBBALHO\banco
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 10.0
 build_property.EnableCodeStyleSeverity = 
 
-[C:/Users/MarinaBarbieriDosSan.AzureAD/Downloads/Projeto_BancoDados/Views/Home/Index.cshtml]
+[C:/Users/Pedro Julio/Desktop/MARINA SÓ ME DA TRBBALHO/banco/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MarinaBarbieriDosSan.AzureAD/Downloads/Projeto_BancoDados/Views/Home/Privacy.cshtml]
+[C:/Users/Pedro Julio/Desktop/MARINA SÓ ME DA TRBBALHO/banco/Views/Home/Privacy.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MarinaBarbieriDosSan.AzureAD/Downloads/Projeto_BancoDados/Views/Shared/Error.cshtml]
+[C:/Users/Pedro Julio/Desktop/MARINA SÓ ME DA TRBBALHO/banco/Views/Shared/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MarinaBarbieriDosSan.AzureAD/Downloads/Projeto_BancoDados/Views/Shared/_ValidationScriptsPartial.cshtml]
+[C:/Users/Pedro Julio/Desktop/MARINA SÓ ME DA TRBBALHO/banco/Views/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MarinaBarbieriDosSan.AzureAD/Downloads/Projeto_BancoDados/Views/Usuario/CadastrarUsuario.cshtml]
+[C:/Users/Pedro Julio/Desktop/MARINA SÓ ME DA TRBBALHO/banco/Views/Usuario/AtualizarUsuario.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb1xBdHVhbGl6YXJVc3VhcmlvLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Pedro Julio/Desktop/MARINA SÓ ME DA TRBBALHO/banco/Views/Usuario/CadastrarUsuario.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb1xDYWRhc3RyYXJVc3VhcmlvLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MarinaBarbieriDosSan.AzureAD/Downloads/Projeto_BancoDados/Views/Usuario/Index.cshtml]
+[C:/Users/Pedro Julio/Desktop/MARINA SÓ ME DA TRBBALHO/banco/Views/Usuario/DetalhesUsuario.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb1xEZXRhbGhlc1VzdWFyaW8uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Pedro Julio/Desktop/MARINA SÓ ME DA TRBBALHO/banco/Views/Usuario/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb1xJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MarinaBarbieriDosSan.AzureAD/Downloads/Projeto_BancoDados/Views/_ViewImports.cshtml]
+[C:/Users/Pedro Julio/Desktop/MARINA SÓ ME DA TRBBALHO/banco/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MarinaBarbieriDosSan.AzureAD/Downloads/Projeto_BancoDados/Views/_ViewStart.cshtml]
+[C:/Users/Pedro Julio/Desktop/MARINA SÓ ME DA TRBBALHO/banco/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/MarinaBarbieriDosSan.AzureAD/Downloads/Projeto_BancoDados/Views/Shared/_Layout.cshtml]
+[C:/Users/Pedro Julio/Desktop/MARINA SÓ ME DA TRBBALHO/banco/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = b-uckry9ndvc

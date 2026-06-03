@@ -8,6 +8,8 @@ namespace Projeto_BancoDados.Repository.Contract
         IEnumerable<Usuario> ObterTodosUsuarios();
         void CadastrarUsuario(Usuario usuario);
         void AtualizarUsuario(Usuario usuario);
+        void ExcluirUsuario(int id);
         Usuario ObterUsuario(int  id);
+
     }
 }

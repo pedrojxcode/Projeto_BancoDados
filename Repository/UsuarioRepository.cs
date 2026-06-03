@@ -11,11 +11,7 @@ namespace Projeto_BancoDados.Repository
 
         public UsuarioRepository(IConfiguration conf)
         {
-            _conexaoMySQL = conf.GetConnectionString("ConexaoMySQL");  
-        }
-        public void AtualizarUsuario(Usuario usuario)
-        {
-            throw new NotImplementedException();
+            _conexaoMySQL = conf.GetConnectionString("ConexaoMySQL");
         }
 
         public void CadastrarUsuario(Usuario usuario)
@@ -24,50 +20,71 @@ namespace Projeto_BancoDados.Repository
             {
                 conexao.Open();
 
-                MySqlCommand cmd = new MySqlCommand("insert into usuario(nomeUsu, Cargo, DataNasc) " +
-                                                " values (@nomeUsu, @Cargo, @DataNasc )", conexao); // @: PARAMETRO
+                MySqlCommand cmd = new MySqlCommand(
+                    "INSERT INTO usuario(nomeUsu, Cargo, DataNasc) VALUES (@nomeUsu, @Cargo, @DataNasc)",
+                    conexao);
 
                 cmd.Parameters.Add("@nomeUsu", MySqlDbType.VarChar).Value = usuario.nomeUsu;
                 cmd.Parameters.Add("@Cargo", MySqlDbType.VarChar).Value = usuario.cargo;
-                // cmd.Parameters.Add("@DataNasc", MySqlDbType.VarChar).Value = usuario.DataNasc.ToString("yyyy/MM/dd");
-                cmd.Parameters.Add("@DataNasc", MySqlDbType.VarChar).Value = usuario.dataNasc.ToString("yyyy/MM/dd");
+                cmd.Parameters.Add("@DataNasc", MySqlDbType.VarChar).Value =
+                    usuario.dataNasc.ToString("yyyy/MM/dd");
 
                 cmd.ExecuteNonQuery();
-                conexao.Close();
             }
         }
+
         public void AtualizarUsuario(Usuario usuario)
         {
             using (var conexao = new MySqlConnection(_conexaoMySQL))
             {
                 conexao.Open();
-                MySqlCommand cmd = new MySqlCommand("Update usuario set nomeUsu=@nomeUsu, Cargo=@Cargo, " +
-                                                    " DataNasc=@DataNasc Where IdUsu=@IdUsu;", conexao);
+
+                MySqlCommand cmd = new MySqlCommand(
+                    "UPDATE usuario SET nomeUsu=@nomeUsu, Cargo=@Cargo, DataNasc=@DataNasc WHERE IdUsu=@IdUsu",
+                    conexao);
 
                 cmd.Parameters.Add("@nomeUsu", MySqlDbType.VarChar).Value = usuario.nomeUsu;
                 cmd.Parameters.Add("@Cargo", MySqlDbType.VarChar).Value = usuario.cargo;
-                cmd.Parameters.Add("@DataNasc", MySqlDbType.VarChar).Value = usuario.dataNasc.ToString("yyyy/MM/dd");
-                cmd.Parameters.Add("@IdUsu", MySqlDbType.VarChar).Value = usuario.idUsu;
+                cmd.Parameters.Add("@DataNasc", MySqlDbType.VarChar).Value =
+                    usuario.dataNasc.ToString("yyyy/MM/dd");
+                cmd.Parameters.Add("@IdUsu", MySqlDbType.Int32).Value = usuario.idUsu;
 
                 cmd.ExecuteNonQuery();
-                conexao.Close();
             }
         }
 
+        public void ExcluirUsuario(int id)
+        {
+            using (var conexao = new MySqlConnection(_conexaoMySQL))
+            {
+                conexao.Open();
+
+                MySqlCommand cmd = new MySqlCommand(
+                    "DELETE FROM usuario WHERE IdUsu=@IdUsu",
+                    conexao);
+
+                cmd.Parameters.AddWithValue("@IdUsu", id);
+
+                cmd.ExecuteNonQuery();
+            }
+        }
 
         public IEnumerable<Usuario> ObterTodosUsuarios()
         {
             List<Usuario> UsuarioList = new List<Usuario>();
+
             using (var conexao = new MySqlConnection(_conexaoMySQL))
             {
                 conexao.Open();
-                MySqlCommand cmd = new MySqlCommand("Select * from usuario", conexao);
+
+                MySqlCommand cmd = new MySqlCommand(
+                    "SELECT * FROM usuario",
+                    conexao);
 
                 MySqlDataAdapter da = new MySqlDataAdapter(cmd);
                 DataTable dt = new DataTable();
-                da.Fill(dt);
 
-                conexao.Clone();
+                da.Fill(dt);
 
                 foreach (DataRow dr in dt.Rows)
                 {
@@ -75,36 +92,41 @@ namespace Projeto_BancoDados.Repository
                         new Usuario
                         {
                             idUsu = Convert.ToInt32(dr["IdUsu"]),
-                            nomeUsu = (string)dr["nomeUsu"],
-                            cargo = (string)dr["Cargo"],
+                            nomeUsu = dr["nomeUsu"].ToString(),
+                            cargo = dr["Cargo"].ToString(),
                             dataNasc = Convert.ToDateTime(dr["DataNasc"])
-
                         });
                 }
-                return UsuarioList;
             }
+
+            return UsuarioList;
         }
-        public Usuario ObterUsuario(int Id)
+
+        public Usuario ObterUsuario(int id)
         {
             using (var conexao = new MySqlConnection(_conexaoMySQL))
             {
                 conexao.Open();
-                MySqlCommand cmd = new MySqlCommand("SELECT * from usuario " +
-                                                    " where IdUsu=@IdUsu", conexao);
-                cmd.Parameters.AddWithValue("@IdUsu", Id);
 
-                MySqlDataAdapter da = new MySqlDataAdapter(cmd);
-                MySqlDataReader dr;
+                MySqlCommand cmd = new MySqlCommand(
+                    "SELECT * FROM usuario WHERE IdUsu=@IdUsu",
+                    conexao);
+
+                cmd.Parameters.AddWithValue("@IdUsu", id);
+
+                MySqlDataReader dr =
+                    cmd.ExecuteReader(CommandBehavior.CloseConnection);
 
                 Usuario usuario = new Usuario();
-                dr = cmd.ExecuteReader(CommandBehavior.CloseConnection);
+
                 while (dr.Read())
                 {
                     usuario.idUsu = Convert.ToInt32(dr["IdUsu"]);
-                    usuario.nomeUsu = (string)(dr["nomeUsu"]);
-                    usuario.cargo = (string)(dr["Cargo"]);
+                    usuario.nomeUsu = dr["nomeUsu"].ToString();
+                    usuario.cargo = dr["Cargo"].ToString();
                     usuario.dataNasc = Convert.ToDateTime(dr["DataNasc"]);
                 }
+
                 return usuario;
             }
         }
